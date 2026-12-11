@@ -1,0 +1,381 @@
+/* ========================================================
+   ESTILOS: CALENDARIO DE MESAS OCUPADAS POR DÍA (PALETA CLARA)
+   ======================================================== */
+
+.cal-ocupacion-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+  box-sizing: border-box;
+}
+
+.cal-ocupacion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.cal-ocupacion-titulo {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.cal-ocupacion-subtitulo {
+  margin: 3px 0 0 0;
+  font-size: 0.84rem;
+  color: #6B7280;
+}
+
+.cal-controles-mes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cal-mes-actual {
+  min-width: 150px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #111827;
+}
+
+.cal-btn-nav {
+  background-color: #F3F4F6;
+  border: 1px solid #D1D5DB;
+  color: #374151;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cal-btn-nav:hover {
+  border-color: #D4AF37;
+  color: #A67C00;
+  background-color: #FEF9E7;
+}
+
+.cal-btn-hoy {
+  background: linear-gradient(135deg, #C5A059 0%, #E5C158 100%);
+  border: none;
+  color: #111827;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Cuerpo en 2 columnas: Calendario + Detalle del día */
+.cal-ocupacion-cuerpo {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.cal-grilla-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cal-dias-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-dia-semana-lbl {
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #6B7280;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+}
+
+.cal-dias-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-celda-vacia {
+  min-height: 54px;
+}
+
+.cal-dia-celda {
+  min-height: 54px;
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #1F2937;
+}
+
+.cal-dia-celda:hover:not(:disabled) {
+  border-color: #D4AF37;
+  background-color: #FEF9E7;
+}
+
+.cal-dia-celda.es-hoy {
+  border-color: #D4AF37;
+  box-shadow: inset 0 0 0 1px #D4AF37;
+}
+
+.cal-dia-celda.con-ocupadas {
+  background-color: #FEF2F2;
+  border-color: #FCA5A5;
+}
+
+.cal-dia-celda.seleccionado {
+  background: linear-gradient(135deg, #C5A059 0%, #E5C158 100%);
+  border-color: #A67C00;
+  color: #111827;
+  box-shadow: 0 4px 12px rgba(197, 160, 89, 0.35);
+}
+
+.cal-dia-celda.pasado {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cal-dia-num {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.cal-dia-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  background-color: #DC2626;
+  color: #FFFFFF;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.cal-dia-celda.seleccionado .cal-dia-badge {
+  background-color: #111827;
+  color: #FFFFFF;
+}
+
+.cal-leyenda-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 8px;
+  font-size: 0.78rem;
+  color: #4B5563;
+}
+
+.cal-leyenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cal-dot.dot-seleccionado {
+  background-color: #D4AF37;
+}
+
+.cal-dot.dot-ocupada {
+  background-color: #DC2626;
+}
+
+.cal-dot.dot-libre {
+  background-color: #E5E7EB;
+  border: 1px solid #9CA3AF;
+}
+
+/* Panel derecho de detalle del día */
+.cal-detalle-panel {
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 280px;
+}
+
+.cal-detalle-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.cal-detalle-fecha {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #111827;
+  text-transform: capitalize;
+}
+
+.cal-detalle-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cal-pill-ocupada {
+  background-color: #FEE2E2;
+  color: #B91C1C;
+  border: 1px solid #FCA5A5;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.cal-pill-libre {
+  background-color: #D1FAE5;
+  color: #047857;
+  border: 1px solid #6EE7B7;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.cal-detalle-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 28px 14px;
+  color: #6B7280;
+  font-size: 0.85rem;
+}
+
+.cal-detalle-vacio strong {
+  color: #047857;
+  font-size: 0.92rem;
+}
+
+.cal-lista-ocupadas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.cal-item-ocupada {
+  background-color: #FFFFFF;
+  border: 1px solid #FECACA;
+  border-left: 4px solid #DC2626;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cal-item-ocupada.manual {
+  border-left-color: #D97706;
+  border-color: #FDE68A;
+}
+
+.cal-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cal-item-mesa {
+  font-size: 0.9rem;
+  color: #111827;
+}
+
+.cal-item-hora {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #B91C1C;
+  background-color: #FEF2F2;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.cal-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #4B5563;
+}
+
+.cal-item-codigo {
+  color: #A67C00;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.cal-item-admin-cliente {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #374151;
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px dashed #E5E7EB;
+}
+
+.cal-item-estado {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #047857;
+  background-color: #ECFDF5;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.cal-item-cliente-aviso {
+  font-size: 0.76rem;
+  color: #B91C1C;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .cal-ocupacion-cuerpo {
+    grid-template-columns: 1fr;
+  }
+}
+

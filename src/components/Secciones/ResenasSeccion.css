@@ -1,0 +1,307 @@
+/* ========================================================
+   ESTILOS: SECCIÓN DE RESEÑAS Y COMENTARIOS
+   ======================================================== */
+
+.seccion-resenas {
+  background-color: #F8F9FA;
+  padding: 90px 24px;
+  border-top: 1px solid #1C1E26;
+  color: #1F2937;
+}
+
+.resenas-contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.resenas-encabezado {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 40px auto;
+}
+
+.resenas-etiqueta {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #A67C00;
+  font-weight: 700;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.resenas-titulo {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 14px 0;
+  letter-spacing: -0.02em;
+}
+
+.resenas-subtitulo {
+  font-size: 0.95rem;
+  color: #4B5563;
+  line-height: 1.6;
+  margin: 0 0 24px 0;
+}
+
+/* Barra de promedio y botón */
+.resenas-barra-accion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.resenas-promedio-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  padding: 10px 20px;
+  border-radius: 12px;
+}
+
+.resenas-promedio-num {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #A67C00;
+  line-height: 1;
+}
+
+.resenas-estrellas-oro {
+  color: #A67C00;
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+
+.resenas-total-votos {
+  font-size: 0.74rem;
+  color: #6B7280;
+}
+
+.btn-abrir-formulario-resena {
+  background: linear-gradient(135deg, #C5A059 0%, #E5C158 100%);
+  color: #0E0F12;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.2);
+}
+
+.btn-abrir-formulario-resena:hover {
+  background: linear-gradient(135deg, #B89247 0%, #D8B44A 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+}
+
+/* Alerta de Éxito */
+.resenas-alerta-exito {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid #10B981;
+  color: #059669;
+  padding: 14px 20px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  max-width: 680px;
+  margin: 0 auto 30px auto;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Formulario para agregar reseña */
+.resenas-formulario-card {
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 28px;
+  max-width: 680px;
+  margin: 0 auto 48px auto;
+  box-shadow: 0 16px 40px rgba(17, 24, 39, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: slideDown 0.25s ease;
+}
+
+.resenas-form-titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.resenas-form-grilla {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+
+.resenas-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resenas-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.resenas-input,
+.resenas-select,
+.resenas-textarea {
+  background: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  color: #111827;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.resenas-input:focus,
+.resenas-select:focus,
+.resenas-textarea:focus {
+  border-color: #A67C00;
+}
+
+.resenas-form-botones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.btn-cancelar-resena {
+  background: transparent;
+  border: 1px solid #D1D5DB;
+  color: #374151;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cancelar-resena:hover {
+  background: rgba(17, 24, 39, 0.03);
+  color: #111827;
+}
+
+.btn-publicar-resena {
+  background: linear-gradient(135deg, #C5A059 0%, #E5C158 100%);
+  color: #0E0F12;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-publicar-resena:hover {
+  background: linear-gradient(135deg, #B89247 0%, #D8B44A 100%);
+}
+
+/* Grilla de Reseñas */
+.resenas-grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.resena-tarjeta {
+  background-color: #F9FAFB;
+  border: 1px solid #23252E;
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+}
+
+.resena-tarjeta:hover {
+  border-color: rgba(212, 175, 55, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.12);
+}
+
+.resena-tarjeta-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.resena-autor {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 2px 0;
+}
+
+.resena-fecha {
+  font-size: 0.74rem;
+  color: #6B7280;
+}
+
+.resena-estrellas {
+  color: #A67C00;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+
+.resena-comentario {
+  font-size: 0.92rem;
+  color: #374151;
+  line-height: 1.5;
+  margin: 0;
+  font-style: italic;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 680px) {
+  .resenas-form-grilla {
+    grid-template-columns: 1fr;
+  }
+  .resenas-titulo {
+    font-size: 1.8rem;
+  }
+  .resenas-grilla {
+    grid-template-columns: 1fr;
+  }
+}
+

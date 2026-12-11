@@ -1,0 +1,320 @@
+/* ========================================================
+   ESTILOS: PASO 3 - PASARELA DE PAGO Y GARANTÍA
+   ======================================================== */
+
+.paso3-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* 1. Bloque Resumen Completo */
+.paso3-bloque-resumen {
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.paso3-seccion-titulo {
+  color: #111827;
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.paso3-resumen-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.paso3-col-span2 {
+  grid-column: 1 / -1;
+}
+
+.paso3-resumen-item {
+  background: #F8F9FA;
+  border: 1px solid #23252E;
+  padding: 10px 14px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.paso3-resumen-lbl {
+  font-size: 0.74rem;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.paso3-resumen-val {
+  font-size: 0.88rem;
+  color: #111827;
+  font-weight: 600;
+}
+
+.paso3-resumen-val.destacado {
+  color: #A67C00;
+}
+
+.paso3-notas-box {
+  background-color: #FFFFFF;
+  border-left: 3px solid #D4AF37;
+}
+
+.paso3-notas-texto {
+  font-size: 0.82rem;
+  color: #374151;
+  font-style: italic;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* 2. Modalidades de Pago */
+.paso3-modalidad-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.paso3-modalidad-card {
+  background: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.paso3-modalidad-card:hover {
+  border-color: #A67C00;
+}
+
+.paso3-modalidad-card.seleccionado {
+  border: 2px solid #D4AF37;
+  background-color: #F9FAFB;
+}
+
+.paso3-modalidad-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #111827;
+  font-size: 0.88rem;
+}
+
+.paso3-modalidad-precio {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #A67C00;
+}
+
+.paso3-modalidad-desc {
+  font-size: 0.78rem;
+  color: #6B7280;
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* 3. Métodos de Pago */
+.paso3-metodos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.paso3-metodo-btn {
+  background: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #4B5563;
+}
+
+.paso3-metodo-btn:hover {
+  border-color: #374151;
+  color: #111827;
+}
+
+.paso3-metodo-btn.activo {
+  border-color: #A67C00;
+  background: #FEF9E7;
+  color: #111827;
+}
+
+.paso3-metodo-icono {
+  font-size: 1.3rem;
+}
+
+.paso3-metodo-texto {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Panel de Detalle del Método */
+.paso3-panel-detalle {
+  margin-top: 10px;
+}
+
+.paso3-pago-caja {
+  background: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.paso3-qr-box {
+  width: 90px;
+  height: 90px;
+  background: #FFFFFF;
+  border: 1px dashed #D4AF37;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.paso3-qr-icono {
+  font-size: 1.6rem;
+}
+
+.paso3-qr-txt {
+  font-size: 0.7rem;
+  color: #A67C00;
+  font-weight: 700;
+}
+
+.paso3-info-pago {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-grow: 1;
+}
+
+.paso3-numero-pago {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: 1px;
+}
+
+.paso3-campo-sublabel {
+  font-size: 0.76rem;
+  color: #374151;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.paso3-input-pago {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  color: #111827;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.paso3-input-pago:focus {
+  border-color: #A67C00;
+}
+
+/* Tarjeta Form */
+.paso3-tarjeta-form {
+  background: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paso3-fila-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* 4. Resumen Barra Final */
+.paso3-resumen-barra {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.paso3-resumen-monto-label {
+  font-size: 0.78rem;
+  color: #4B5563;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.paso3-resumen-monto-valor {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #A67C00;
+}
+
+/* 5. Acciones */
+.paso3-acciones-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+@media (max-width: 650px) {
+  .paso3-resumen-grid,
+  .paso3-modalidad-selector,
+  .paso3-metodos-grid {
+    grid-template-columns: 1fr;
+  }
+  .paso3-pago-caja {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .paso3-qr-box {
+    align-self: center;
+  }
+  .paso3-acciones-fila {
+    flex-direction: column-reverse;
+  }
+  .paso3-acciones-fila button {
+    width: 100%;
+  }
+}

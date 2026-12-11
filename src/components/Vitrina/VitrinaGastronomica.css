@@ -1,0 +1,146 @@
+/* ========================================================
+   ESTILOS: VITRINA GASTRONÓMICA
+   Fondo Negro Grafito (#0E0F12) con espaciado generoso
+   ======================================================== */
+
+.vitrina-seccion {
+  width: 100%;
+  padding: 100px 24px;
+  background-color: #F8F9FA;
+  box-sizing: border-box;
+  color: #1F2937;
+}
+
+.vitrina-contenedor {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Encabezado de la vitrina */
+.vitrina-encabezado {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.vitrina-subtitulo-tag {
+  display: inline-block;
+  color: #A67C00;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  margin-bottom: 10px;
+}
+
+.vitrina-titulo {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.vitrina-descripcion {
+  font-size: 1.1rem;
+  color: #4B5563;
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* Barra de resumen de la categoría */
+.vitrina-resumen-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.vitrina-conteo-texto {
+  font-size: 0.92rem;
+  color: #4B5563;
+}
+
+.vitrina-conteo-numero {
+  font-weight: 700;
+  color: #A67C00;
+}
+
+.vitrina-nota-especialidad {
+  font-size: 0.86rem;
+  color: #A67C00;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ========================================================
+   GRILLA DE TARJETAS (CSS GRID RESPONSIVO)
+   ======================================================== */
+.grilla-platos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 32px;
+}
+
+/* Estado cuando no se encuentran platos */
+.vitrina-vacio {
+  text-align: center;
+  padding: 70px 24px;
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  border: 1px dashed #E5E7EB;
+}
+
+.vitrina-vacio-icono {
+  font-size: 2.8rem;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.vitrina-vacio-texto {
+  font-size: 1.05rem;
+  color: #4B5563;
+  margin: 0;
+}
+
+/* ========================================================
+   RESPONSIVE
+   ======================================================== */
+@media (max-width: 992px) {
+  .vitrina-seccion {
+    padding: 75px 20px;
+  }
+  .vitrina-titulo {
+    font-size: 2.2rem;
+  }
+  .grilla-platos {
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .vitrina-seccion {
+    padding: 55px 16px;
+  }
+  .vitrina-titulo {
+    font-size: 1.85rem;
+  }
+  .vitrina-descripcion {
+    font-size: 0.98rem;
+  }
+  .vitrina-resumen-barra {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .grilla-platos {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

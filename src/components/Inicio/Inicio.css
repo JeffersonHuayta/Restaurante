@@ -1,0 +1,15 @@
+/* ========================================================
+   ESTILOS: PÁGINA DE INICIO (PANTALLA PRINCIPAL)
+   Fondo Negro Grafito Profundo (#0E0F12)
+   ======================================================== */
+
+.pantalla-inicio {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #F8F9FA;
+  color: #1F2937;
+  position: relative;
+  overflow-x: hidden;
+}

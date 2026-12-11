@@ -1,0 +1,264 @@
+/* ========================================================
+   ESTILOS: PASO 4 - CONFIRMACIÓN Y RESUMEN TICKET
+   ======================================================== */
+
+.paso4-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Banner de Éxito */
+.paso4-banner-exito {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.paso4-icono-check {
+  width: 44px;
+  height: 44px;
+  background-color: #10B981;
+  color: #111827;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+.paso4-titulo-exito {
+  color: #111827;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 4px 0 0 0;
+}
+
+.paso4-subtitulo-exito {
+  color: #374151;
+  font-size: 0.85rem;
+  margin: 0;
+  max-width: 520px;
+  line-height: 1.4;
+}
+
+.paso4-subtitulo-exito strong {
+  color: #059669;
+}
+
+/* Ticket Digital */
+.paso4-ticket-card {
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.12);
+  position: relative;
+}
+
+.paso4-ticket-header {
+  background: #FFFFFF;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px dashed #E5E7EB;
+}
+
+.paso4-ticket-resto {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.paso4-ticket-tag {
+  font-size: 0.72rem;
+  color: #A67C00;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.paso4-ticket-codigo-box {
+  text-align: right;
+}
+
+.paso4-ticket-codigo-lbl {
+  font-size: 0.7rem;
+  color: #6B7280;
+  text-transform: uppercase;
+  display: block;
+}
+
+.paso4-ticket-codigo-val {
+  font-family: monospace;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #A67C00;
+  letter-spacing: 1px;
+}
+
+.paso4-ticket-body {
+  padding: 20px 22px;
+}
+
+.paso4-ticket-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.paso4-col-2 {
+  grid-column: 1 / -1;
+}
+
+.paso4-dato-box {
+  background: #F8F9FA;
+  border: 1px solid #22242B;
+  padding: 10px 14px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.paso4-dato-lbl {
+  font-size: 0.72rem;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.paso4-dato-val {
+  font-size: 0.92rem;
+  color: #111827;
+  font-weight: 600;
+}
+
+.paso4-dato-val.acento {
+  color: #A67C00;
+}
+
+.paso4-dato-val.monto {
+  color: #10B981;
+}
+
+.paso4-notas-bloque {
+  background-color: #F9FAFB;
+  border-left: 3px solid #D4AF37;
+}
+
+.paso4-notas-val {
+  font-size: 0.82rem;
+  color: #374151;
+  font-style: italic;
+  margin: 2px 0 0 0;
+  line-height: 1.4;
+}
+
+.paso4-ticket-pie {
+  background: #FFFFFF;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed #E5E7EB;
+}
+
+.paso4-ticket-ubicacion {
+  font-size: 0.75rem;
+  color: #4B5563;
+}
+
+.paso4-badge-pago-exito {
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+/* Acciones Post-Reserva */
+.paso4-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.paso4-btn-calendar,
+.paso4-btn-whatsapp,
+.paso4-btn-imprimir {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.paso4-btn-calendar {
+  background-color: #F3F4F6;
+  border: 1px solid #D1D5DB;
+  color: #111827;
+}
+
+.paso4-btn-calendar:hover {
+  background-color: #E5E7EB;
+  border-color: #A67C00;
+  color: #A67C00;
+}
+
+.paso4-btn-whatsapp {
+  background-color: #ECFDF5;
+  border: 1px solid #10B981;
+  color: #059669;
+}
+
+.paso4-btn-whatsapp:hover {
+  background-color: #D1FAE5;
+  color: #6EE7B7;
+}
+
+.paso4-btn-imprimir {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  color: #374151;
+}
+
+.paso4-btn-imprimir:hover {
+  background-color: #E5E7EB;
+  color: #111827;
+}
+
+@media (max-width: 650px) {
+  .paso4-ticket-grid {
+    grid-template-columns: 1fr;
+  }
+  .paso4-acciones {
+    flex-direction: column;
+  }
+  .paso4-btn-calendar,
+  .paso4-btn-whatsapp,
+  .paso4-btn-imprimir {
+    width: 100%;
+  }
+}

@@ -1,0 +1,607 @@
+/* ========================================================
+   ESTILOS: PÁGINA DE RESERVA COMPLETA (/reservas)
+   Superficie Gris Oscuro Sofisticado (#18191E) y Bordes en #E5E7EB
+   ======================================================== */
+
+.pagina-reserva-layout {
+  min-height: 100vh;
+  background-color: #F8F9FA;
+  color: #1F2937;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 60px;
+}
+
+/* Barra superior de navegación de la página de reservas */
+.pagina-reserva-topbar {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #E5E7EB;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.pagina-reserva-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #111827;
+}
+
+.pagina-reserva-logo-img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.btn-volver-inicio {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  color: #374151;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-volver-inicio:hover {
+  border-color: #A67C00;
+  color: #A67C00;
+  background-color: #F3F4F6;
+}
+
+/* Contenedor central de la página de reservas */
+.pagina-reserva-wrapper {
+  width: 100%;
+  max-width: 1080px;
+  margin: 32px auto 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.modal-reserva-contenedor {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.12);
+  color: #1F2937;
+}
+
+/* Cabecera de la página de reservas */
+.modal-reserva-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  border-bottom: 1px solid #E5E7EB;
+  background-color: #FFFFFF;
+}
+
+.modal-reserva-titulo-bloque {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.modal-reserva-icono {
+  font-size: 1.8rem;
+}
+
+.modal-reserva-titulo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 0;
+  color: #111827;
+  letter-spacing: -0.01em;
+}
+
+.modal-reserva-subtitulo {
+  font-size: 0.85rem;
+  color: #4B5563;
+  margin: 4px 0 0 0;
+}
+
+/* ========================================================
+   INDICADOR DE PASOS (STEPS)
+   ======================================================== */
+.modal-pasos-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background-color: #F3F4F6;
+  border-bottom: 1px solid #E5E7EB;
+  overflow-x: auto;
+}
+
+.paso-indicador-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.45;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.paso-indicador-item.activo {
+  opacity: 1;
+}
+
+.paso-indicador-item.completado {
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+.paso-numero-circulo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #F3F4F6;
+  color: #4B5563;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.paso-indicador-item.activo .paso-numero-circulo {
+  background: linear-gradient(135deg, #C5A059 0%, #E5C158 100%);
+  color: #0E0F12;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+}
+
+.paso-indicador-item.completado .paso-numero-circulo {
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #059669;
+  border: 1px solid #10B981;
+}
+
+.paso-etiqueta-texto {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.paso-separador-linea {
+  flex: 1;
+  height: 1px;
+  background-color: #F3F4F6;
+  margin: 0 14px;
+  min-width: 25px;
+}
+
+/* ========================================================
+   CUERPO DEL PROTOCOLO DE RESERVAS
+   ======================================================== */
+.modal-reserva-cuerpo {
+  padding: 32px;
+  flex: 1;
+}
+
+.boton-accion-secundario {
+  background: transparent;
+  border: 1px solid #D1D5DB;
+  color: #374151;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.boton-accion-secundario:hover {
+  background-color: rgba(17, 24, 39, 0.03);
+  color: #111827;
+  border-color: #6B7280;
+}
+
+/* Botón principal: Dorado Champagne */
+.boton-accion-principal {
+  background: linear-gradient(135deg, #C5A059 0%, #E5C158 100%);
+  color: #0E0F12;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
+  transition: all 0.25s ease;
+}
+
+.boton-accion-principal:hover {
+  background: linear-gradient(135deg, #B89247 0%, #D8B44A 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.4);
+}
+
+.boton-accion-principal:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ========================================================
+   PASO 2 UNIFICADO: CUENTA REGRESIVA + CHECKOUT RÁPIDO
+   ======================================================== */
+.modal-alerta-expirado {
+  margin: 18px 32px 0;
+  background-color: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+  padding: 14px 18px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.btn-reintentar-tiempo {
+  background-color: #FFFFFF;
+  border: 1px solid #EF4444;
+  color: #B91C1C;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-reintentar-tiempo:hover {
+  background-color: #FEE2E2;
+}
+
+.checkout-rapido-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Banner de Cuenta Regresiva y Bloqueo Temporal */
+.checkout-temporizador-banner {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+  border: 1px solid #F59E0B;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.12);
+}
+
+.checkout-temp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.checkout-temp-titulo {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #92400E;
+  margin-bottom: 4px;
+}
+
+.checkout-temp-desc {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #78350F;
+  line-height: 1.4;
+}
+
+.checkout-temp-reloj-caja {
+  background-color: #FFFFFF;
+  border: 1.5px solid #F59E0B;
+  border-radius: 10px;
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.15);
+}
+
+.checkout-temp-reloj-lbl {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #92400E;
+}
+
+.checkout-temp-reloj-val {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #B45309;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+.checkout-temp-barra-fondo {
+  width: 100%;
+  height: 7px;
+  background-color: rgba(245, 158, 11, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.checkout-temp-barra-progreso {
+  height: 100%;
+  background: linear-gradient(90deg, #D97706 0%, #F59E0B 100%);
+  border-radius: 999px;
+  transition: width 0.9s linear;
+}
+
+/* Grilla 2 columnas del checkout rápido */
+.checkout-rapido-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.checkout-card-seccion {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.05);
+}
+
+.checkout-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.checkout-card-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.checkout-btn-cambiar-mesa {
+  background-color: #F9FAFB;
+  border: 1px solid #D1D5DB;
+  color: #374151;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.checkout-btn-cambiar-mesa:hover {
+  border-color: #A67C00;
+  color: #A67C00;
+  background-color: #FFFBEB;
+}
+
+.checkout-btn-cancelar-reserva {
+  background-color: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #B91C1C;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.checkout-btn-cancelar-reserva:hover {
+  background-color: #FEE2E2;
+  border-color: #EF4444;
+  color: #991B1B;
+}
+
+.checkout-campos-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkout-fila-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.checkout-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.checkout-input {
+  width: 100%;
+  background-color: #F9FAFB;
+  border: 1px solid #D1D5DB;
+  color: #111827;
+  padding: 10px 13px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.checkout-input:focus {
+  background-color: #FFFFFF;
+  border-color: #C5A059;
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+}
+
+.checkout-monto-destacado {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #A67C00;
+}
+
+.checkout-ayuda-pago {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #4B5563;
+  line-height: 1.4;
+}
+
+.checkout-metodos-fila {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.checkout-metodo-pill {
+  background-color: #F9FAFB;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.checkout-metodo-pill:hover {
+  border-color: #C5A059;
+  background-color: #FFFFFF;
+}
+
+.checkout-metodo-pill.activo {
+  background-color: #FFFBEB;
+  border-color: #C5A059;
+  color: #111827;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+}
+
+.checkout-box-metodo {
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkout-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: #6B7280;
+  margin-bottom: 2px;
+}
+
+.checkout-num-oficial {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: 0.04em;
+}
+
+.checkout-btn-confirmar {
+  margin-top: auto;
+  width: 100%;
+  background: linear-gradient(135deg, #C5A059 0%, #E5C158 100%);
+  color: #111827;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+  transition: all 0.22s ease;
+}
+
+.checkout-btn-confirmar:hover:not(:disabled) {
+  background: linear-gradient(135deg, #B89247 0%, #D8B44A 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+}
+
+.checkout-btn-confirmar:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ========================================================
+   RESPONSIVE
+   ======================================================== */
+@media (max-width: 860px) {
+  .checkout-rapido-grid {
+    grid-template-columns: 1fr;
+  }
+  .checkout-fila-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .pagina-reserva-topbar {
+    padding: 14px 18px;
+  }
+  .pagina-reserva-wrapper {
+    margin-top: 18px;
+    padding: 0 12px;
+  }
+  .modal-reserva-cabecera {
+    padding: 18px 20px;
+  }
+  .modal-pasos-barra {
+    padding: 12px 16px;
+    justify-content: flex-start;
+  }
+  .modal-reserva-cuerpo {
+    padding: 20px 16px;
+  }
+  .paso-etiqueta-texto {
+    font-size: 0.78rem;
+  }
+}

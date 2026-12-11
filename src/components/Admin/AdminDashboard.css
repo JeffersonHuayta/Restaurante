@@ -1,0 +1,638 @@
+/* ========================================================
+   ESTILOS: PANEL DE ADMINISTRACIÓN (DASHBOARD)
+   Fondo Negro Grafito (#0E0F12), tarjetas #18191E y acento #D4AF37
+   ======================================================== */
+
+.admin-layout {
+  min-height: 100vh;
+  background-color: #F8F9FA;
+  color: #1F2937;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+}
+
+/* Header superior del Admin */
+.admin-header {
+  height: 75px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.admin-header-marca {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-header-logo-img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.admin-tag-sub {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  color: #A67C00;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-titulo-panel {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 0;
+  color: #111827;
+}
+
+.admin-titulo-panel span {
+  color: #A67C00;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-left: 8px;
+  padding: 2px 8px;
+  background: rgba(212, 175, 55, 0.1);
+  border-radius: 4px;
+}
+
+.admin-header-acciones {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-volver-sitio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid #D1D5DB;
+  color: #374151;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-volver-sitio:hover {
+  background-color: #F3F4F6;
+  border-color: #A67C00;
+  color: #111827;
+}
+
+/* Métricas / KPIs rápidos */
+.admin-metricas-fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 28px 30px 10px 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-kpi-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.08);
+}
+
+.admin-kpi-icono {
+  width: 48px;
+  height: 48px;
+  background-color: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.admin-kpi-info h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #6B7280;
+  letter-spacing: 0.5px;
+  margin: 0 0 4px 0;
+}
+
+.admin-kpi-info p {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+}
+
+.admin-kpi-info p.acento {
+  color: #A67C00;
+}
+
+.admin-kpi-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+/* Contenido Principal con Pestañas */
+.admin-cuerpo-contenedor {
+  padding: 20px 30px 40px 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+/* Barra de Pestañas del Admin */
+.admin-tabs-nav {
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid #E5E7EB;
+  padding-bottom: 14px;
+  margin-bottom: 26px;
+  overflow-x: auto;
+}
+
+.admin-tab-btn {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  color: #4B5563;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.admin-tab-btn:hover {
+  color: #111827;
+  border-color: #374151;
+}
+
+.admin-tab-btn.activo {
+  background: linear-gradient(135deg, #C5A059 0%, #E5C158 100%);
+  color: #0E0F12;
+  border-color: #A67C00;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+}
+
+/* Panel de Sección */
+.admin-seccion-panel {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 8px 30px rgba(17, 24, 39, 0.12);
+}
+
+.admin-panel-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.admin-panel-titulo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+}
+
+.admin-panel-subtitulo {
+  font-size: 0.85rem;
+  color: #6B7280;
+  margin: 2px 0 0 0;
+}
+
+.btn-crear-nuevo {
+  background: linear-gradient(135deg, #C5A059 0%, #E5C158 100%);
+  color: #0E0F12;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-crear-nuevo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+}
+
+/* Tablas de Datos del Admin */
+.admin-tabla-wrapper {
+  overflow-x: auto;
+}
+
+.admin-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.admin-tabla th {
+  background-color: #F3F4F6;
+  color: #6B7280;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  letter-spacing: 0.5px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.admin-tabla td {
+  padding: 16px 18px;
+  border-bottom: 1px solid #E5E7EB;
+  color: #374151;
+  vertical-align: middle;
+}
+
+.admin-tabla tr:hover td {
+  background-color: rgba(17, 24, 39, 0.03);
+}
+
+.admin-plato-celda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-plato-mini {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #E5E7EB;
+}
+
+/* Botones de acción en tabla */
+.admin-acciones-celda {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-accion-tabla {
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  color: #374151;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-accion-tabla:hover {
+  border-color: #A67C00;
+  color: #A67C00;
+}
+
+.btn-accion-tabla.eliminar:hover {
+  border-color: #EF4444;
+  color: #F87171;
+}
+
+/* Selector interactivo de estado de mesa */
+.select-estado-mesa {
+  background: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  color: #111827;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Modal interno de creación de plato */
+.admin-modal-crear {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(17, 24, 39, 0.55);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.admin-modal-crear-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 520px;
+  padding: 28px;
+  box-shadow: 0 25px 60px rgba(17, 24, 39, 0.16);
+}
+
+/* Utilidades de cabecera, textos y tablas para las pestañas del Admin */
+.admin-cabecera-botones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-accion-dorado {
+  background: #FEF9E7;
+  color: #A67C00;
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.admin-tabla-vacia {
+  text-align: center;
+  padding: 40px 20px !important;
+  color: #6B7280;
+}
+
+.admin-vacia-titulo {
+  color: #111827;
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.96rem;
+}
+
+.admin-codigo-mono {
+  color: #A67C00;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.admin-texto-blanco {
+  color: #111827;
+}
+
+.admin-texto-claro {
+  color: #1F2937;
+  font-weight: 600;
+}
+
+.admin-texto-dorado {
+  color: #A67C00;
+  font-weight: 700;
+}
+
+.admin-texto-verde {
+  color: #10B981;
+}
+
+.admin-subtexto {
+  font-size: 0.78rem;
+  color: #4B5563;
+}
+
+.admin-subtexto-tenue {
+  font-size: 0.75rem;
+  color: #6B7280;
+}
+
+.admin-subtexto-dorado {
+  font-size: 0.78rem;
+  color: #A67C00;
+}
+
+.admin-notas-celda {
+  max-width: 220px;
+  font-size: 0.78rem;
+  color: #A67C00;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.admin-comentario-resena {
+  margin: 0;
+  color: #374151;
+  font-size: 0.86rem;
+  font-style: italic;
+}
+
+/* Barra de búsqueda y conteo de Platos */
+.admin-platos-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.admin-busqueda-input {
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+  padding: 10px 14px;
+  background: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  color: #111827;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.admin-busqueda-input:focus {
+  border-color: #A67C00;
+}
+
+.admin-platos-conteo {
+  font-size: 0.84rem;
+  color: #6B7280;
+}
+
+/* Alertas de éxito y error */
+.admin-alerta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.admin-alerta-exito {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #059669;
+}
+
+.admin-alerta-error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #F87171;
+}
+
+/* Insignias de categoría y estado de plato */
+.admin-categoria-pill {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #A67C00;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.admin-estado-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.admin-estado-pill.activo {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #059669;
+}
+
+.admin-estado-pill.inactivo {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #F87171;
+}
+
+/* Formularios dentro de los modales del Admin */
+.admin-modal-titulo {
+  color: #111827;
+  margin: 0 0 18px 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.admin-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.admin-form-grid-15-1 {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 12px;
+}
+
+.admin-form-label {
+  font-size: 0.82rem;
+  color: #374151;
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.admin-form-input {
+  width: 100%;
+  padding: 10px 12px;
+  background: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  color: #111827;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.admin-form-input:focus {
+  border-color: #A67C00;
+}
+
+.admin-file-input {
+  font-size: 0.8rem;
+  color: #4B5563;
+}
+
+.admin-modal-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-modal-cancelar {
+  background: transparent;
+  border: 1px solid #D1D5DB;
+  color: #374151;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-modal-cancelar:hover {
+  border-color: #111827;
+  color: #111827;
+}
+
+@media (max-width: 768px) {
+  .admin-header {
+    padding: 0 16px;
+  }
+  .admin-metricas-fila {
+    padding: 16px;
+  }
+  .admin-cuerpo-contenedor {
+    padding: 10px 16px;
+  }
+  .admin-form-grid-2,
+  .admin-form-grid-15-1 {
+    grid-template-columns: 1fr;
+  }
+}

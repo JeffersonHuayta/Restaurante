@@ -1,70 +1,67 @@
-# Getting Started with Create React App
+# PasaJista — Sistema Web de Reservas y Gestión Gastronómica
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación web Full-Stack desarrollada con **React + Redux** (Frontend) y **Laravel 12 + MySQL** (Backend API REST) para la gestión integral de reservas de mesas en tiempo real, catálogo gastronómico y administración operativa del restaurante **PasaJista**.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Estructura del Repositorio
 
-### `npm start`
+- **`/` (Raíz — Frontend React `proyectoweb2025`)**:
+  - `src/components/`: Componentes modulares en React y CSS responsivo (`Navbar`, `Hero`, `VitrinaGastronomica`, `ReservaModal`, `MiCuenta`, `AuthModal`, `AdminDashboard`, `CalendarioMesasOcupadas`, `Footer`).
+  - `src/Store/` y `src/Reducers/`: Gestión de estado global con Redux (`platosReducer`, `mesasReducer`, `reservasReducer`).
+  - `src/services/`: Cliente HTTP (`apiClient.js`, `platosApi.js`, `mesasApi.js`, `reservasApi.js`) con traducción de validaciones al español y reconexión automática entre Apache XAMPP y `php artisan serve`.
+- **`/idatrestaurant2025` (Backend API REST Laravel 12)**:
+  - `app/Http/Controllers/`: Controladores REST (`PlatoController`, `MesaController`, `ReservaController`, `ClienteController`).
+  - `app/Models/`: Modelos Eloquent conectados a MySQL (`Plato`, `Mesa`, `Reserva`, `Cliente`).
+  - `routes/api.php`: Endpoints REST para CRUD de platos, mesas, reservas y control de bloqueo temporal en vivo (`/mesas/{id}/bloquear`, `/mesas/{id}/latido`, `/mesas/{id}/liberar`).
+  - `ScripDataMysql/idatrestaurant.sql`: Script completo de creación y poblado inicial de la base de datos MySQL (`idatrestaurant`).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Características Principales
 
-### `npm test`
+1. **Vitrina Gastronómica Dinámica**: Filtrado por categorías (*Especialidades del Chef*, *Entradas*, *Platos de Fondo*, *Postres* y *Bebidas*) sincronizado directamente con MySQL.
+2. **Protocolo Interactivo de Reserva en Pocos Clics**:
+   - Selección rápida en 1 clic de fecha (*Hoy*, *Mañana* o *Calendario Mensual*), número de personas, horario y zona del restaurante.
+   - **Cuenta regresiva (10:00 min) y Bloqueo Temporal en tiempo real**: Al elegir una mesa, figura como *Bloqueo Temporal* para otros usuarios y en el panel administrador mientras se confirma la reserva, liberándose automáticamente si el cliente cancela, cambia de mesa o cierra la pestaña.
+   - Confirmación con métodos de pago (*Yape*, *Plin* y *Tarjeta*) y emisión de **Voucher Digital con Código QR** (`#RES-XXXX`).
+3. **Módulo "Mi Cuenta"**: Consulta de próximas reservas, descarga de ticket QR, historial de visitas, actualización de datos y preferencias gastronómicas.
+4. **Panel de Administración (`/admin`)**:
+   - Indicadores superiores en vivo: **Reservas Pendientes para Hoy**, **Garantías / Ingresos Recaudados** y **Reservas para Mañana**.
+   - Calendario mensual interactivo de ocupación de mesas por día.
+   - Gestión CRUD completa en MySQL para **Reservas**, **Mesas** y **Catálogo de Platos**, más moderación de **Reseñas**.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Instalación y Ejecución Local
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 1. Base de Datos MySQL (XAMPP)
+1. Inicia **Apache** y **MySQL** en el panel de control de XAMPP.
+2. Abre `phpMyAdmin` (`http://localhost/phpmyadmin`) e importa el archivo:
+   ```
+   idatrestaurant2025/ScripDataMysql/idatrestaurant.sql
+   ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 2. Backend Laravel (`idatrestaurant2025`)
+1. Copia la carpeta `idatrestaurant2025` dentro de `htdocs` de XAMPP (o entra a ella desde la terminal).
+2. Copia `.env.example` a `.env`, instala dependencias y genera la clave de aplicación:
+   ```bash
+   cd idatrestaurant2025
+   cp .env.example .env
+   composer install
+   php artisan key:generate
+   ```
+   *(Asegúrate de que en `.env` figure `DB_DATABASE=idatrestaurant`)*.
+3. Si no usas Apache en XAMPP, también puedes levantarlo con:
+   ```bash
+   php artisan serve
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 3. Frontend React
+1. En la raíz del repositorio, instala las dependencias e inicia el servidor de desarrollo:
+   ```bash
+   cp .env.example .env
+   npm install
+   npm start
+   ```
+2. Abre `http://localhost:3000` en el navegador (`http://localhost:3000/admin` para el Panel de Administración).

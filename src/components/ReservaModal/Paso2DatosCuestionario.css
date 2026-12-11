@@ -1,0 +1,356 @@
+/* ========================================================
+   ESTILOS: PASO 2 - DATOS DEL CLIENTE Y NOTAS ADICIONALES
+   ======================================================== */
+
+.paso2-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 1. Resumen de la Selección (Mesa, Fecha, Hora) y Temporizador */
+.paso2-resumen-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.paso2-mesa-pill-resumen {
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.paso2-mesa-pill-icono {
+  font-size: 1.5rem;
+}
+
+.paso2-mesa-pill-info {
+  flex-grow: 1;
+}
+
+.paso2-mesa-pill-titulo {
+  color: #111827;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.paso2-mesa-pill-titulo strong {
+  color: #A67C00;
+}
+
+.paso2-mesa-pill-detalles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #4B5563;
+  flex-wrap: wrap;
+}
+
+.paso2-btn-cambiar-mesa {
+  background-color: #F3F4F6;
+  border: 1px solid #D1D5DB;
+  color: #A67C00;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.paso2-btn-cambiar-mesa:hover {
+  background: #D4AF37;
+  color: #0E0F12;
+}
+
+/* Temporizador */
+.paso2-temporizador-box {
+  background: #F8F9FA;
+  border: 1px solid #23252E;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.paso2-temporizador-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.paso2-temporizador-texto {
+  font-size: 0.8rem;
+  color: #6B7280;
+}
+
+.paso2-reloj {
+  font-family: monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #A67C00;
+}
+
+.paso2-reloj.alerta {
+  color: #EF4444;
+  animation: pulse 1s infinite;
+}
+
+.paso2-barra-progreso-bg {
+  width: 100%;
+  height: 4px;
+  background-color: #F3F4F6;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.paso2-barra-progreso {
+  height: 100%;
+  background: linear-gradient(90deg, #D4AF37 0%, #10B981 100%);
+  transition: width 1s linear;
+}
+
+.paso2-alerta-expirado {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #EF4444;
+  color: #F87171;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+/* 2. Bloques de Secciones del Formulario */
+.paso2-bloque-seccion {
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.paso2-seccion-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.paso2-seccion-titulo {
+  color: #111827;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.paso2-campos-requeridos-hint {
+  font-size: 0.75rem;
+  color: #A67C00;
+}
+
+.paso2-opcional-hint {
+  font-size: 0.75rem;
+  color: #6B7280;
+  background: #FFFFFF;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #E5E7EB;
+}
+
+.paso2-seccion-descripcion {
+  font-size: 0.82rem;
+  color: #4B5563;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.paso2-grilla-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.paso2-col-completa {
+  grid-column: 1 / -1;
+}
+
+.paso2-campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.paso2-campo-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.paso2-input {
+  background: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  color: #111827;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.paso2-input:focus {
+  border-color: #A67C00;
+}
+
+.paso2-textarea {
+  background: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  color: #111827;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.paso2-textarea:focus {
+  border-color: #A67C00;
+}
+
+/* Sugerencias Rápidas para Notas */
+.paso2-chips-notas-rapidas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.paso2-chips-label {
+  font-size: 0.74rem;
+  color: #6B7280;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.paso2-chip-nota-btn {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  color: #374151;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.paso2-chip-nota-btn:hover {
+  background-color: #E5E7EB;
+  color: #A67C00;
+  border-color: #A67C00;
+}
+
+/* Acordeón Cliente Frecuente */
+.paso2-acordeon-frecuente {
+  border: 1px dashed #E5E7EB;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.paso2-btn-toggle-frecuente {
+  width: 100%;
+  background-color: #F3F4F6;
+  border: none;
+  color: #4B5563;
+  font-size: 0.82rem;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.paso2-btn-toggle-frecuente:hover {
+  color: #111827;
+  background-color: #F9FAFB;
+}
+
+.paso2-dni-box {
+  padding: 12px 14px;
+  background: #F8F9FA;
+  border-top: 1px dashed #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.paso2-dni-fila {
+  display: flex;
+  gap: 10px;
+}
+
+.paso2-btn-buscar-dni {
+  background-color: #E5E7EB;
+  border: 1px solid #D1D5DB;
+  color: #A67C00;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.paso2-btn-buscar-dni:hover {
+  background: #D4AF37;
+  color: #0E0F12;
+}
+
+.paso2-dni-exito {
+  font-size: 0.8rem;
+  color: #10B981;
+  margin: 0;
+}
+
+/* 5. Botones de Acción */
+.paso2-acciones-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 10px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@media (max-width: 650px) {
+  .paso2-grilla-campos {
+    grid-template-columns: 1fr;
+  }
+  .paso2-acciones-fila {
+    flex-direction: column-reverse;
+  }
+  .paso2-acciones-fila button {
+    width: 100%;
+  }
+}

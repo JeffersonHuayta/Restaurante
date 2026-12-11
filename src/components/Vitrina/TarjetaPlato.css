@@ -1,0 +1,157 @@
+/* ========================================================
+   ESTILOS: TARJETA DE PLATO INDIVIDUAL
+   Gris Oscuro Sofisticado (#18191E) con bordes delgados en #E5E7EB
+   ======================================================== */
+
+.tarjeta-plato {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.12);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.3s ease;
+  border: 1px solid #E5E7EB;
+  position: relative;
+}
+
+.tarjeta-plato:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(17, 24, 39, 0.12);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+/* Imagen del plato con efecto de encuadre */
+.tarjeta-plato-imagen-contenedor {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background-color: #F3F4F6;
+}
+
+.tarjeta-plato-imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.tarjeta-plato:hover .tarjeta-plato-imagen {
+  transform: scale(1.05);
+}
+
+/* Badge: Especialidad del Chef en Dorado refinado */
+.tarjeta-plato-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #A67C00;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 30px;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+/* Etiqueta de tiempo */
+.tarjeta-plato-tiempo {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #374151;
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  border: 1px solid #E5E7EB;
+}
+
+/* Cuerpo de la tarjeta con espaciado amplio */
+.tarjeta-plato-cuerpo {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.tarjeta-plato-titulo {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.tarjeta-plato-descripcion {
+  font-size: 0.92rem;
+  color: #4B5563;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+  flex-grow: 1;
+}
+
+/* Pie de tarjeta */
+.tarjeta-plato-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid #E5E7EB;
+  margin-top: auto;
+}
+
+.tarjeta-plato-precio-bloque {
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-plato-precio-etiqueta {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #6B7280;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.tarjeta-plato-precio {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #A67C00;
+  letter-spacing: -0.02em;
+}
+
+/* Botón interactivo de la tarjeta: sutil con hover champagne */
+.tarjeta-plato-boton {
+  background-color: transparent;
+  color: #1F2937;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tarjeta-plato-boton:hover {
+  background: linear-gradient(135deg, #C5A059 0%, #E5C158 100%);
+  color: #0E0F12;
+  border-color: #A67C00;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+}

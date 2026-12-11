@@ -1,0 +1,93 @@
+/* ========================================================
+   ESTILOS: PESTAÑAS DE CATEGORÍAS (TABS)
+   Superficie Gris Oscuro Sofisticado (#18191E) y Acento Champagne
+   ======================================================== */
+
+.contenedor-tabs {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  overflow-x: auto;
+  padding: 8px 4px;
+  box-sizing: border-box;
+}
+
+.lista-tabs {
+  display: inline-flex;
+  gap: 8px;
+  background-color: #FFFFFF;
+  padding: 6px;
+  border-radius: 50px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+}
+
+.tab-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  color: #4B5563;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 40px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.tab-boton:hover {
+  color: #111827;
+  background-color: rgba(17, 24, 39, 0.03);
+}
+
+/* Estado activo: Dorado Champagne con texto oscuro */
+.tab-boton-activo {
+  background: linear-gradient(135deg, #C5A059 0%, #E5C158 100%);
+  color: #0E0F12 !important;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
+  font-weight: 700;
+}
+
+.tab-icono {
+  font-size: 1.05rem;
+}
+
+.tab-contador {
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background-color: rgba(17, 24, 39, 0.03);
+  font-weight: 700;
+}
+
+.tab-boton-activo .tab-contador {
+  background-color: rgba(17, 24, 39, 0.08);
+  color: #0E0F12;
+}
+
+/* ========================================================
+   RESPONSIVE
+   ======================================================== */
+@media (max-width: 768px) {
+  .contenedor-tabs {
+    justify-content: flex-start;
+    padding-bottom: 14px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  
+  .lista-tabs {
+    padding: 5px;
+    gap: 6px;
+  }
+
+  .tab-boton {
+    padding: 9px 16px;
+    font-size: 0.85rem;
+  }
+}

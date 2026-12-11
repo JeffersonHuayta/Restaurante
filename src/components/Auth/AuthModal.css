@@ -1,0 +1,322 @@
+/* ========================================================
+   ESTILOS: MODAL DE AUTENTICACIÓN (LOGIN Y REGISTRO)
+   Modo Oscuro Sofisticado (#18191E) y Acento Champagne (#D4AF37)
+   ======================================================== */
+
+.modal-auth-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(17, 24, 39, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 2100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  animation: aparecerAuthModal 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes aparecerAuthModal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-auth-contenedor {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  box-shadow: 0 30px 80px rgba(17, 24, 39, 0.16);
+  color: #1F2937;
+  position: relative;
+  padding: 32px 36px;
+}
+
+.modal-auth-cerrar {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  color: #4B5563;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1.1rem;
+}
+
+.modal-auth-cerrar:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #F87171;
+  border-color: #EF4444;
+}
+
+/* Cabecera con logo */
+.modal-auth-encabezado {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.modal-auth-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.modal-auth-logo-img {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  margin: 0 auto 12px auto;
+  display: block;
+}
+
+.modal-auth-titulo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+  color: #111827;
+  letter-spacing: -0.02em;
+}
+
+.modal-auth-subtitulo {
+  font-size: 0.88rem;
+  color: #6B7280;
+  margin: 0;
+}
+
+/* Alternador de pestañas Login / Registro */
+.modal-auth-tabs {
+  display: flex;
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+
+.modal-auth-tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #6B7280;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-auth-tab-btn.activo {
+  background: #FFFFFF;
+  color: #111827;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
+}
+
+/* Botones sociales (Google y Facebook) */
+.modal-auth-sociales {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn-social {
+  width: 100%;
+  background-color: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  color: #111827;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+
+.btn-social:hover {
+  background-color: #F3F4F6;
+  border-color: #374151;
+}
+
+.icono-social {
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Separador con texto "o con tu cuenta" */
+.modal-auth-separador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: #6B7280;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modal-auth-separador::before,
+.modal-auth-separador::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: #F3F4F6;
+}
+
+/* Formulario tradicional */
+.modal-auth-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-etiqueta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.auth-input {
+  background-color: #F8F9FA;
+  border: 1px solid #E5E7EB;
+  color: #111827;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  font-family: inherit;
+}
+
+.auth-input:focus {
+  border-color: #A67C00;
+}
+
+.auth-opciones-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: #6B7280;
+}
+
+.auth-recordarme {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.auth-olvido-clave {
+  color: #A67C00;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.auth-olvido-clave:hover {
+  text-decoration: underline;
+}
+
+/* Botón principal de login/registro */
+.btn-auth-submit {
+  background: linear-gradient(135deg, #C5A059 0%, #E5C158 100%);
+  color: #0E0F12;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
+  margin-top: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-auth-submit:hover {
+  background: linear-gradient(135deg, #B89247 0%, #D8B44A 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.35);
+}
+
+.btn-auth-submit:active {
+  transform: translateY(0);
+}
+
+/* Fila de acceso Admin discreta */
+.auth-admin-fila {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #E5E7EB;
+}
+
+.auth-admin-texto {
+  font-size: 0.78rem;
+  color: #6B7280;
+}
+
+.btn-auth-admin {
+  background: #F3F4F6;
+  border: 1px solid #D1D5DB;
+  color: #A67C00;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-auth-admin:hover {
+  background: #D4AF37;
+  color: #0E0F12;
+  border-color: #A67C00;
+}
+
+@media (max-width: 500px) {
+  .modal-auth-contenedor {
+    padding: 26px 20px;
+  }
+}
